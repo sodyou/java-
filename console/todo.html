@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to do</title>
+</head>
+<body>
+    
+
+    <script>
+
+      let todos = [];
+let running = true;
+
+while (running) {
+  let choice = prompt(
+    "To-Do App\n" +
+    "1. Add Task\n" +
+    "2. View Tasks\n" +
+    "3. Delete Task\n" +
+    "4. Exit\n\n" +
+    "Enter your choice (1-4):"
+  );
+
+  switch (choice) {
+    case "1":
+      let task = prompt("Enter a new task:");
+      if (task) {
+        todos.push(task);
+        console.log(`Task added: ${task}`);
+      } else {
+        console.log("Task cannot be empty!");
+      }
+      break;
+
+    case "2":
+      if (todos.length === 0) {
+        console.log("No tasks found.");
+      } else {
+        console.log("Your Tasks:");
+        for (let i = 0; i < todos.length; i++) {
+          console.log(`${i + 1}. ${todos[i]}`);
+        }
+      }
+      break;
+
+    case "3":
+      if (todos.length === 0) {
+        console.log("No tasks to delete.");
+        break;
+      }
+
+      let deleteIndex = Number(prompt("Enter task number to delete:"));
+      if (deleteIndex >= 1 && deleteIndex <= todos.length) {
+        let removedTask = todos.splice(deleteIndex - 1, 1);
+        console.log(`Deleted: ${removedTask}`);
+      } else {
+        console.log("Invalid task number!");
+      }
+      break;
+
+    case "4":
+      running = false;
+      console.log("Goodbye 👋");
+      break;
+
+    default:
+      console.log("Invalid choice!");
+  }
+}
+
+    </script>
+</body>
+</html>

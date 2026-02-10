@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>color</title>
+</head>
+<body>
+       <div class="container">
+    <h1>Color Changer</h1>
+    <p>Current Color: <span id="color">#ffffff</span></p>
+    <button id="changeColor">Change Color</button>
+    <button class="red">red</button>
+    <button class="green">green</button>
+    <button class="blue">blue</button>
+  </div>
+
+    <script>
+        // 1. Select elements
+let button = document.getElementById("changeColor");
+let colorText = document.getElementById("color");
+
+let red = document.querySelector('.red')
+let green = document.querySelector('.green')
+let blue = document.querySelector('.blue')
+
+red.addEventListener('click', () => {
+    document.body.style.backgroundColor = "red"
+})
+green.addEventListener('click', () => {
+    document.body.style.backgroundColor = "green"
+})
+blue.addEventListener('click', () => {
+    document.body.style.backgroundColor = "blue"
+})
+
+// 2. Event listener
+button.addEventListener("click", changeColor);
+
+// 3. Function to generate random color
+function changeColor() {
+  let randomColor = getRandomColor();
+  document.body.style.backgroundColor = randomColor;
+  colorText.style.font = randomColor
+  colorText.textContent = randomColor;
+}
+
+// 4. Helper function
+function getRandomColor() {
+  let letters = "0123456789ABCDEF";
+  let color = "#";
+
+  for (let i = 0; i < 6; i++) {
+    let randomIndex = Math.floor(Math.random() * 16);
+    color += letters[randomIndex];
+  }
+
+  return color;
+}
+
+
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>quiz</title>
+</head>
+<body>
+    
+  <div>quiz</div>
+
+
+  <script>
+    let questions = [
+       {
+    question: "What does HTML stand for?",
+    options: ["Hyper Text Markup Language", "Home Tool Markup Language", "Hyperlinks Text Mark Language"],
+    answer: 1
+  },
+  {
+    question: "Which language is used for styling web pages?",
+    options: ["HTML", "JQuery", "CSS"],
+    answer: 3
+  },
+  {
+    question: "Which is not a JavaScript data type?",
+    options: ["Number", "Boolean", "Float"],
+    answer: 3
+  }
+    ]
+
+  let score = 0
+    for(let i = 0; i < questions.length; i++) {
+        let q = questions[i]
+
+        let questionText = `${i + 1}. ${q.question}\n`;
+        for(let j = 0; j< q.options.length; j++) {
+            questionText += `${j + 1}. ${q.options[j]}\n`
+        }
+        let useransre = Number(prompt(questionText))
+        if(isNaN(useransre) || useransre < 1 || useransre > 3) {
+            console.log('user anser ')
+            continue
+        }
+
+        if(useransre === q.answer) {
+            console.log('correct')
+            score++
+        }else {
+            console.log('wrong')
+        }
+    }
+  </script>
+    <script src="/console/quiz.js"></script>
+</body>
+</html>

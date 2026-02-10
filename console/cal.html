@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+      let keepRunning = true;
+
+while (keepRunning) {
+  let num1 = Number(prompt("Enter first number:"));
+  let operator = prompt("Enter operator (+, -, *, /):");
+  let num2 = Number(prompt("Enter second number:"));
+
+  if (isNaN(num1) || isNaN(num2)) {
+    alert("Please enter valid numbers!");
+    continue;
+  }
+
+  if (operator === "/" && num2 === 0) {
+    console.log("Cannot divide by zero!");
+    continue;
+  }
+
+  let result;
+
+  if (operator === "+") {
+    result = num1 + num2;
+  } else if (operator === "-") {
+    result = num1 - num2;
+  } else if (operator === "*") {
+    result = num1 * num2;
+  } else if (operator === "/") {
+    result = num1 / num2;
+  } else {
+    console.log("Invalid operator!");
+    continue;
+  }
+
+  console.log(`Result: ${result.toFixed(2)}`);
+
+  keepRunning = confirm("Do you want to perform another calculation?");
+}
+
+/* let keepgo = true
+while(keepgo) {
+    let num1 = Number(prompt('please enter number between 1 to 10'))
+    let num2 = Number(prompt('please enter number between 1 to 10'))
+    let operator = prompt('please enter operation (+ , -, *, /, ^)')
+
+
+    if(isNaN(num1) || isNaN(num2)) {
+       console.log('please enter valid number')
+       continue
+    }
+
+    if(operator === '/' && num2 === 0){
+        console.log('not divisible by 0')
+        continue;
+    }
+
+    let result
+
+  
+  if (operator === "+") {
+    result = num1 + num2;
+  } else if (operator === "-") {
+    result = num1 - num2;
+  } else if (operator === "*") {
+    result = num1 * num2;
+  } else if (operator === "/") {
+    result = num1 / num2;
+  } else {
+    console.log("Invalid operator!");
+    continue;
+  }
+
+  console.log(`result ${result}`)
+  keepgo = confirm('do you to go again ')
+} */
+
+      
+    </script>
+</body>
+</html>

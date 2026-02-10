@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Color Changer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Background Color: <span id="color-name">White</span></h1>
+
+    <div class="buttons">
+      <button data-color="white">White</button>
+      <button data-color="red">Red</button>
+      <button data-color="green">Green</button>
+      <button data-color="blue">Blue</button>
+      <button data-color="purple">Purple</button>
+    </div>
+  </div>
+
+   <script>
+  const buttonsContainer = document.querySelector(".buttons");
+  const colorName = document.getElementById("color-name");
+
+  buttonsContainer.addEventListener("click", function (event) {
+  const target = event.target;
+
+  if (target.tagName === "BUTTON") {
+    const color = target.dataset.color;
+    document.body.style.backgroundColor = color;
+    colorName.textContent = color;
+  }
+});
+
+
+   </script>
+</body>
+</html>
+
+
+   
+    
+

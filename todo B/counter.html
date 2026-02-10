@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>counter</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Counter</h1>
+    <span id="count">0</span>
+
+    <div class="buttons">
+      <button id="decrease">Decrease</button>
+      <button id="reset">Reset</button>
+      <button id="increase">Increase</button>
+    </div>
+  </div>
+
+
+   
+   <script>
+ let count = 0;
+
+const countDisplay = document.getElementById("count");
+const increaseBtn = document.getElementById("increase");
+const decreaseBtn = document.getElementById("decrease");
+const resetBtn = document.getElementById("reset");
+const MIN = -10;
+const MAX = 10;
+
+
+
+function updateCount() {
+  countDisplay.textContent = count;
+
+  if (count > 0) {
+    countDisplay.style.color = "green";
+  } else if (count < 0) {
+    countDisplay.style.color = "red";
+  } else {
+    countDisplay.style.color = "black";
+  }
+  increaseBtn.disabled = count === MAX;
+  decreaseBtn.disabled = count === MIN;
+
+}
+
+increaseBtn.addEventListener("click", function () {
+    if (count < MAX) {
+    count++;
+    updateCount();
+  }
+});
+
+decreaseBtn.addEventListener("click", function () {
+   if (count > MIN) {
+    count--;
+    updateCount();
+  }
+});
+
+resetBtn.addEventListener("click", function () {
+  count = 0;
+  updateCount();
+});
+  
+
+
+    </script>
+
+</body>
+</html>
